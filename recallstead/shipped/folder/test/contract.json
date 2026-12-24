@@ -1,0 +1,11 @@
+{
+  "files": {
+    "pottery/kiln.md": "# Kiln test results\n\nThe blue glaze cracked at the top shelf.\n",
+    "shopping.txt": "Clay, sponge, wire",
+    "letter.eml": "From: Ada Example <ada@example.com>\nTo: club@example.com\nSubject: Open day\nDate: Sat, 02 Mar 2030 10:00:00 +0000\nMessage-ID: <1@example.com>\nContent-Type: text/plain; charset=utf-8\n\nThe open day is in March.\n",
+    "huge.txt": {"bytes": 51000000},
+    "broken.txt": {"hex": "80818283"},
+    "picture.jpg": {"hex": "ffd8ff"}
+  },
+  "expect": {"items": 3, "no_date": "pottery/kiln.md", "too_big": "huge.txt", "bad_item": "broken.txt"}
+}

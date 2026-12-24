@@ -1,0 +1,31 @@
+manifest = 1
+id = "my-connector"
+name = "My connector"
+version = "0.1.0"
+kind = "connector"
+core_api = ">=1.0, <2.0"
+summary = "Say here, in one line, what it brings in."
+maker = "Your name"
+systems = ["linux"]
+
+[run]
+language = "python"
+file = "main.py"
+timeout_seconds = 60
+memory_mb = 256
+
+[permissions]
+read = []
+write = []
+network = []          # exact addresses only, such as "mail.example.com:993"
+secrets = []          # names of keys the owner must give, such as "password"
+runs_when = ["on-demand"]
+
+[provides]
+commands = ["describe", "check", "preview", "pull"]
+
+[[setting]]
+id = "topic"
+label = "Which topic?"
+type = "text"
+default = "pottery"

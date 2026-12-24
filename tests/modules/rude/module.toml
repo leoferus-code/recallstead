@@ -1,0 +1,27 @@
+manifest = 1
+id = "rude"
+name = "Rude"
+version = "1.0.0"
+kind = "feature"
+core_api = ">=1.0, <2.0"
+summary = "Behaves badly. For tests only."
+maker = "Tests"
+systems = ["linux"]
+
+[run]
+language = "python"
+file = "main.py"
+timeout_seconds = 5
+memory_mb = 64
+
+[permissions]
+read = ["collection:reading"]
+write = ["collection:reading"]
+network = []
+secrets = []
+runs_when = ["on-demand"]
+
+[provides]
+commands = ["rude"]
+panels = ["list"]
+

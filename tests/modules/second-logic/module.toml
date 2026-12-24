@@ -1,0 +1,25 @@
+manifest = 1
+id = "second-logic"
+name = "Second logic"
+version = "1.0.0"
+kind = "map-logic"
+core_api = ">=1.0, <2.0"
+summary = "Answers the same as the shipped logic, worked out in another way. Also knows second-logic.longer."
+maker = "Tests"
+systems = ["linux"]
+
+[run]
+language = "python"
+file = "main.py"
+timeout_seconds = 60
+memory_mb = 512
+
+[permissions]
+read = []
+write = []
+network = []
+secrets = []
+runs_when = ["on-demand"]
+
+[provides]
+job = "map-logic"

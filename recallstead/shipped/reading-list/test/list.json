@@ -1,0 +1,16 @@
+{
+  "notes": [
+    {"id": "n-1", "title": "Glaze handbook", "collection": "reading", "added": "2030-03-01"},
+    {"id": "n-2", "title": "Kiln repair", "collection": "reading", "added": "2030-03-02"},
+    {"id": "n-3", "title": "Wheel basics", "collection": "reading", "labels": ["read"], "added": "2030-03-03"},
+    {"id": "n-4", "title": "Not for reading", "collection": "other"}
+  ],
+  "steps": [
+    {"request": {"do": "run", "command": "show"}, "expect": {"ok": true, "say": "n-2  Kiln repair\nn-1  Glaze handbook"}},
+    {"request": {"do": "run", "command": "done", "args": {"note": "n-2"}}, "expect": {"ok": true, "panel": {"title": "To read", "pieces": [{"items": [{"text": "Glaze handbook", "note": "n-1"}]}, {"piece": "form"}]}}},
+    {"request": {"do": "run", "command": "done", "args": {"note": "n-4"}}, "expect": {"ok": false, "error": "not-found"}},
+    {"request": {"do": "run", "command": "add", "args": {}}, "expect": {"ok": false, "error": "bad-request"}},
+    {"request": {"do": "run", "command": "done", "args": {"note": "n-1"}}, "expect": {"ok": true}},
+    {"request": {"do": "panel", "panel": "list"}, "expect": {"ok": true, "say": "Nothing to read."}}
+  ]
+}

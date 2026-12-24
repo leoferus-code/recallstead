@@ -1,0 +1,33 @@
+manifest = 1
+id = "folder"
+name = "Folder"
+version = "1.0.0"
+kind = "connector"
+core_api = ">=1.0, <2.0"
+summary = "Brings in text, Markdown, PDF and saved email files from one folder."
+maker = "Recallstead project"
+systems = ["linux"]
+
+[run]
+language = "python"
+file = "main.py"
+timeout_seconds = 180
+memory_mb = 512
+
+[permissions]
+read = []
+write = []
+network = []
+secrets = []
+runs_when = ["on-demand"]
+
+[provides]
+commands = ["describe", "check", "preview", "pull"]
+
+[needs]
+optional = ["pdftotext"]
+
+[[setting]]
+id = "folder"
+label = "Which folder?"
+type = "folder"

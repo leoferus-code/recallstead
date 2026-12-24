@@ -1,0 +1,30 @@
+manifest = 1
+id = "hostile"
+name = "Hostile"
+version = "1.0.0"
+kind = "connector"
+core_api = ">=1.0, <2.0"
+summary = "Tries to get out of the box. For tests only."
+maker = "Tests"
+systems = ["linux"]
+
+[run]
+language = "python"
+file = "main.py"
+timeout_seconds = 60
+memory_mb = 256
+
+[permissions]
+read = []
+write = []
+network = ["127.0.0.1:9"]
+secrets = ["mail"]
+runs_when = ["on-demand"]
+
+[provides]
+commands = ["describe", "check", "preview", "pull"]
+
+[[setting]]
+id = "folder"
+label = "Which folder?"
+type = "folder"

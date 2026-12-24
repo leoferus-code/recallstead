@@ -1,0 +1,37 @@
+manifest = 1
+id = "reading-list"
+name = "Reading list"
+version = "1.0.0"
+kind = "feature"
+core_api = ">=1.0, <2.0"
+summary = "Keeps a list of things to read."
+maker = "Recallstead project"
+systems = ["linux"]
+
+[run]
+language = "python"
+file = "main.py"
+timeout_seconds = 30
+memory_mb = 256
+
+[permissions]
+read = ["collection:reading"]
+write = ["collection:reading"]
+network = []
+secrets = []
+runs_when = ["on-demand"]
+
+[provides]
+job = ""
+panels = ["list"]
+commands = ["add", "show", "done"]
+
+[needs]
+required = []
+optional = []
+
+[[setting]]
+id = "newest-first"
+label = "Show newest first?"
+type = "yes-no"
+default = true

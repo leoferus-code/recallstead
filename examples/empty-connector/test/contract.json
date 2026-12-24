@@ -1,0 +1,4 @@
+{
+  "settings": {"topic": "pottery"},
+  "expect": {"items": 3, "no_date": "a2", "too_big": "a3", "bad_item": "a4"}
+}

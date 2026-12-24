@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=62.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recallstead"
+version = "0.1.0"
+description = "A personal memory made of plain files."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+
+[project.scripts]
+recallstead = "recallstead.cli:main"
+
+[tool.setuptools]
+packages = ["recallstead"]
+
+[tool.setuptools.package-data]
+recallstead = ["shipped/**/*", "web/*"]
