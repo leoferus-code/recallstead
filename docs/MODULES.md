@@ -13,7 +13,9 @@ only ask the core for things. Start from a copy of
 | `GUIDE.md` | One page for the owner. |
 | `test/` | Made-up samples. A module without them cannot be added. |
 
-Test it with `recallstead module test FOLDER`. This never touches real notes.
+Test it with `recallstead module test FOLDER`. The module sees only the made-up
+samples. When it is ready, add it with `recallstead module add FOLDER`. If
+Recallstead is not installed, see [Commands](COMMANDS.md#without-installing).
 
 ## The manifest
 
@@ -59,6 +61,8 @@ and read one line back. It has `ok`, and `error` and `say` if it was refused.
 
 - Send the `version` you read. If the note changed since, you get `conflict`.
 - A note you may not see is `not-found`, whatever the reason.
+- `facts` of `notes.find` holds `label` (always a list), and if the note has them `added`, `created`, `updated`, `due` and the owner's own, such as `my.room`. `notes.read` also gives `collection`, `source`, `type` and `links_to`.
+- In `notes.save`, `labels` takes the place of the whole list. To add one, send the old ones too.
 
 ## Panels
 
@@ -87,7 +91,7 @@ A reply may hold a `panel`. Its name must be in the manifest.
 Each file `test/*.json` starts with an empty brain:
 
 ```json
-{"notes": [{"id": "n-1", "title": "Glaze handbook", "collection": "reading"}],
+{"notes": [{"id": "n-1", "title": "Glaze handbook", "collection": "reading", "labels": ["clay"], "added": "2030-03-01"}],
  "steps": [{"request": {"do": "run", "command": "show"}, "expect": {"ok": true, "say": "n-1  Glaze handbook"}}]}
 ```
 

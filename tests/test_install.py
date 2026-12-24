@@ -12,7 +12,7 @@ from recallstead.backup_cli import schedule_name
 from tests.helper import FAST
 
 HERE = Path(__file__).resolve().parent.parent
-PARTS = ("recallstead", "docs", "examples", "LICENSE", "NOTICE", "README.md", "SECURITY.md", "CONTRIBUTING.md", "install.sh", "uninstall.sh")
+PARTS = ("recallstead", "docs", "examples", "LICENSE", "NOTICE", "README.md", "SECURITY.md", "CONTRIBUTING.md", "AGENTS.md", "CLAUDE.md", "install.sh", "uninstall.sh")
 # The only real programs the scripts find. Everything else is a stand-in or missing.
 REAL = ("bash", "basename", "cat", "chmod", "cp", "diff", "dirname", "find", "grep", "head", "id", "ls", "mkdir", "mktemp", "mv", "rm", "rmdir", "sed", "sort", "tr")
 NEVER = ("sudo", "su", "apt", "apt-get", "pip", "pip3", "curl", "wget", "git", "xdg-open")

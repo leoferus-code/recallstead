@@ -47,6 +47,7 @@ One task on each page:
 - [Add a module](docs/USE-MODULES.md)
 - [Back up, and practise a restore](docs/BACK-UP-AND-RESTORE.md)
 - [Privacy, also of other people](docs/PRIVACY.md)
+- [Change it with an AI coding tool](docs/CHANGE-WITH-AI.md)
 - [Update, and go back](docs/UPDATE.md)
 - [Leave with your notes](docs/LEAVE.md)
 - [Fix a problem](docs/FIX-A-PROBLEM.md)
@@ -56,6 +57,7 @@ For more detail:
 - [Commands](docs/COMMANDS.md), [the console](docs/CONSOLE.md), and [backups](docs/BACKUP.md)
 - [Make a module or a connector](docs/MODULES.md)
 - [Design notes](docs/DESIGN-NOTES.md)
+- [For AI coding tools](AGENTS.md)
 
 ## Taking part
 

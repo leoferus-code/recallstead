@@ -17,7 +17,7 @@ STARTER="$DATA/start-console"      # what a start icon runs
 LAUNCHER="$HOME/.local/bin/recallstead"
 MENU="$HOME/.local/share/applications/recallstead.desktop"
 OURS="Made by the Recallstead installer"
-PARTS=(recallstead docs examples LICENSE NOTICE README.md SECURITY.md CONTRIBUTING.md install.sh uninstall.sh)
+PARTS=(recallstead docs examples LICENSE NOTICE README.md SECURITY.md CONTRIBUTING.md AGENTS.md CLAUDE.md install.sh uninstall.sh)
 
 say() { printf '%s\n' "$@"; }
 stop() { told=yes; printf '\n%s\n' "$@" >&2; exit 1; }
