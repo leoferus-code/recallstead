@@ -141,7 +141,8 @@ works() {
 }
 
 # Is Recallstead open? The words to look for go through a pipe, so that grep does not find itself.
-running() { printf '%s' "$PROGRAM/start.py" | grep -lFf - /proc/[0-9]*/cmdline >/dev/null 2>&1; }
+# With -q a match counts even if another program ends meanwhile. Without it, grep would report an error.
+running() { printf '%s' "$PROGRAM/start.py" | grep -qFf - /proc/[0-9]*/cmdline >/dev/null 2>&1; }
 
 stop_if_running() {
   ! running || stop "Recallstead is running now. Go to its window and press Ctrl and C together." "Then start this again. Nothing was changed."

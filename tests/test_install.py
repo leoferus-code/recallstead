@@ -151,13 +151,16 @@ class InstallTest(unittest.TestCase):
     def test_not_while_it_is_open(self):
         self.install()
         console = subprocess.Popen([self.command, "--home", self.home / "x", "console"], env={"HOME": str(self.home), "PATH": str(self.bin)}, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        # Other programs that end all the time must not hide the open console.
+        busy = [subprocess.Popen(["bash", "-c", "while :; do /bin/true; done"]) for _ in range(4)]
         try:
             console.stdout.readline()
             self.assertIn("running now", self.install(source=self.second, code=1))
             self.assertIn("running now", self.uninstall("--yes", code=1))
         finally:
-            console.kill()
-            console.communicate()
+            for each in (console, *busy):
+                each.kill()
+                each.communicate()
         self.assertEqual(self.recallstead("--version"), "recallstead 1.0.1\n")
 
     # ---- What is missing ---------------------------------------------------

@@ -50,7 +50,7 @@ main() {
     say "There is no Recallstead here that the installer made. Nothing was removed."
     exit 0
   fi
-  if printf '%s' "$PROGRAM/start.py" | grep -lFf - /proc/[0-9]*/cmdline >/dev/null 2>&1; then
+  if printf '%s' "$PROGRAM/start.py" | grep -qFf - /proc/[0-9]*/cmdline >/dev/null 2>&1; then
     stop "Recallstead is running now. Go to its window and press Ctrl and C together." "Then start this again. Nothing was removed."
   fi
 
